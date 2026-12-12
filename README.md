@@ -7,7 +7,7 @@ Application web progressive (PWA) en français pour comparer les déplacements a
 - Trois situations : petite sortie avec destination au choix, pédiatre à Paris 13ᵉ (adresse provisoire à confirmer), urgences pédiatriques de l’Hôpital Paris-Saclay à Orsay.
 - Position de départ obtenue sur l’appareil au clic, sans utiliser l’adresse du domicile et sans conserver les coordonnées après fermeture de la page.
 - Comparaison locale des transports en commun, d’un taxi G7 Famille et d’Uber si le parent confirme disposer de son propre siège auto.
-- Itinéraire Google Maps prérempli. Le lien Uber préremplit aussi le trajet après ajout d’un Client ID développeur dans Réglages. Le lien G7 n’accepte pas publiquement de destination préremplie : le site le signale et permet de copier les coordonnées du départ.
+- Itinéraire Google Maps prérempli. Le lien Uber préremplit aussi le trajet après ajout d’un Client ID développeur dans Réglages. Le lien G7 n’accepte pas publiquement de destination préremplie : le site le signale et permet de copier les coordonnées du trajet.
 - Profil bébé local avec âge calculé, mesures facultatives et numéro facultatif d’un proche. Le bouton SMS prépare « urgence bébé test » dans l’application Messages, sans envoyer le message.
 - Boutons d’appel au 15, 112, 18 et aux urgences pédiatriques d’Orsay.
 

@@ -177,7 +177,7 @@ function renderResults(origin, destination, scenario) {
   $('recommendation').innerHTML = recommendation;
 
   const transitCard = '<article class="option-card"><div class="option-top"><span class="mode-icon mode-transit">⇄</span><div class="option-name"><h4>Transports en commun</h4><small>Itinéraire et horaires dans Google Maps</small></div><strong class="option-price">2,05–2,55 €<small>adulte · bébé gratuit (&lt; 4 ans)</small></strong></div><p>Le prix adulte dépend du ticket nécessaire ; un abonnement existant peut modifier le coût. Aucun trajet ni horaire en temps réel n’est calculé ici.</p><a class="button button-primary" href="' + transitUrl + '" target="_blank" rel="noopener">Voir l’itinéraire prérempli ↗</a></article>';
-  const taxiCard = '<article class="option-card"><div class="option-top"><span class="mode-icon mode-taxi">↗</span><div class="option-name"><h4>Taxi · G7 Famille</h4><small>Siège bébé à demander et confirmer</small></div><strong class="option-price">' + euro(taxiMin) + '–' + euro(taxiMax) + '<small>fourchette indicative</small></strong></div><p>Approximation locale : distance routière évaluée depuis la distance directe, prise en charge 2,70 €, tarifs Essonne de 1,01 à 3,03 €/km, minimum 8 €. Devis réel selon circulation, attente, horaire et trajet.</p><p class="seat-fit" id="seatFitHint"></p><div class="button-row"><a class="button button-primary" href="https://www.g7.fr/commande-taxis" target="_blank" rel="noopener">Ouvrir G7 · devis et commande ↗</a><a class="button button-light" href="' + driveUrl + '" target="_blank" rel="noopener">Voir le trajet routier ↗</a></div><small class="provider-note">G7 ne fournit pas de lien public prérempli pour les adresses. Dans l’application G7, utilisez « Ma position » et saisissez la destination. Si besoin, <button class="text-inline" data-copy-coordinates>copier les coordonnées GPS</button>.</small></article>';
+  const taxiCard = '<article class="option-card"><div class="option-top"><span class="mode-icon mode-taxi">↗</span><div class="option-name"><h4>Taxi · G7 Famille</h4><small>Siège bébé à demander et confirmer</small></div><strong class="option-price">' + euro(taxiMin) + '–' + euro(taxiMax) + '<small>fourchette indicative</small></strong></div><p>Approximation locale : distance routière évaluée depuis la distance directe, prise en charge 2,70 €, tarifs Essonne de 1,01 à 3,03 €/km, minimum 8 €. Devis réel selon circulation, attente, horaire et trajet.</p><p class="seat-fit" id="seatFitHint"></p><div class="button-row"><a class="button button-primary" href="https://www.g7.fr/commande-taxis" target="_blank" rel="noopener">Ouvrir G7 · devis et commande ↗</a><a class="button button-light" href="' + driveUrl + '" target="_blank" rel="noopener">Voir le trajet routier ↗</a><button class="button button-light" data-copy-trip>Copier trajet pour G7</button></div><small class="provider-note">G7 ne fournit pas de lien public prérempli pour les adresses. Dans G7, choisissez « Ma position » et saisissez la destination. Le bouton ci-dessus copie aussi le départ GPS et la destination.</small></article>';
   const uberCard = !$('uberSeat').checked
     ? '<article class="option-card option-disabled"><div class="option-top"><span class="mode-icon mode-uber">U</span><div class="option-name"><h4>Uber</h4><small>Pas de siège bébé confirmé</small></div><strong class="option-price">Non estimé</strong></div><p>Ce comparateur ne recommande pas Uber sans siège auto adapté fourni par vous. Cochez la case plus haut seulement si vous l’avez avec vous.</p></article>'
     : profile.uberClientId.trim()
@@ -233,12 +233,14 @@ async function compare() {
     $('compareButton').disabled = activeScenario === 'emergency' && !$('emergencyAdvice').checked;
   }
 }
-async function copyCoordinates() {
+async function copyTripDetails() {
   if (!lastResult) return;
-  const coords = lastResult.origin.lat.toFixed(6) + ', ' + lastResult.origin.lon.toFixed(6);
+  const origin = lastResult.origin.lat.toFixed(6) + ', ' + lastResult.origin.lon.toFixed(6);
+  const destination = lastResult.destination.lat.toFixed(6) + ', ' + lastResult.destination.lon.toFixed(6);
+  const trip = 'Départ GPS actuel : ' + origin + '\nDestination : ' + lastResult.destination.address + '\nCoordonnées destination : ' + destination;
   try {
-    await navigator.clipboard.writeText(coords);
-    toast('Coordonnées GPS copiées. Elles viennent de votre position actuelle.');
+    await navigator.clipboard.writeText(trip);
+    toast('Départ GPS et destination copiés pour G7.');
   } catch { toast('Copie indisponible. Réessayez depuis un navigateur sécurisé.'); }
 }
 
@@ -287,7 +289,7 @@ $('emergencyAdvice').addEventListener('change', () => {
   if ($('emergencyAdvice').checked) setStatus('Suivez exactement la consigne reçue des secours. La comparaison prépare uniquement des itinéraires autonomes.', false);
   else setStatus('');
 });
-$('optionList').addEventListener('click', (event) => { if (event.target.closest('[data-copy-coordinates]')) copyCoordinates(); });
+$('optionList').addEventListener('click', (event) => { if (event.target.closest('[data-copy-trip]')) copyTripDetails(); });
 $('outingDestination').addEventListener('keydown', (event) => { if (event.key === 'Enter') compare(); });
 renderProfile();
 $('birthDate').max = new Date().toISOString().slice(0, 10);

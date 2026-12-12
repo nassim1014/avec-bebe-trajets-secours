@@ -58,7 +58,7 @@
 .option-price small{display:block;margin-top:3px;font:500 9px 'DM Sans',system-ui,sans-serif;color:var(--muted)}
 .option-card>p{margin:11px 0;color:var(--muted);font-size:10px;line-height:1.55}
 .button-row{display:flex;flex-wrap:wrap;gap:7px}
-.button{min-height:36px;border-radius:9px;padding:9px 11px;display:inline-flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;font-size:10px;font-weight:800}
+.button{border:0;cursor:pointer;font-family:inherit;min-height:36px;border-radius:9px;padding:9px 11px;display:inline-flex;justify-content:center;align-items:center;text-align:center;text-decoration:none;font-size:10px;font-weight:800}
 .button-primary{background:var(--green);color:#fff}
 .button-dark{background:#202525;color:#fff}
 .button-light{background:#eef3ec;color:#405b4e}
