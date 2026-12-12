@@ -81,3 +81,5 @@
 .sms-test strong{font:700 11px Manrope,sans-serif}
 .sms-test small{margin-top:3px;color:#adc0b8;font-size:9px;line-height:1.4}
 @media(max-width:520px){.scenario-grid{gap:6px}.scenario-card{min-height:105px;padding:10px 8px}.scenario-card strong{font-size:11px}.scenario-card small{font-size:9px}.results-heading{align-items:flex-start;flex-direction:column}.location-badge{max-width:100%;align-self:flex-start}.option-price{font-size:12px}.button-row .button{flex:1}.sms-test{align-items:flex-start;flex-direction:column}.sms-test .button{align-self:flex-start}}
+
+.uber-setup-status{margin-top:7px;color:#496b51;font-weight:700}

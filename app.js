@@ -65,6 +65,9 @@ function seatFitMessage() {
 function renderProfile() {
   $('babyAge').textContent = ageLabel(profile.birthDate);
   $('smsTest').href = smsUrl(profile.trustedPhone, 'urgence bébé test');
+  $('uberSetupStatus').textContent = profile.uberClientId.trim()
+    ? 'Un Client ID est enregistré sur cet appareil. Cochez la case du siège auto adapté, puis relancez la comparaison pour voir le lien Uber prérempli.'
+    : 'Client ID Uber non enregistré sur cet appareil. Le champ se trouve dans Réglages.';
 }
 
 function smsUrl(phone, message) {
@@ -255,6 +258,7 @@ $('saveProfile').addEventListener('click', () => {
   if (birthDate && birthDate > new Date().toISOString().slice(0, 10)) { toast('La date ne peut pas être dans le futur.'); return; }
   persistProfile({birthDate, heightCm: $('babyHeight').value ? Number($('babyHeight').value) : null, weightKg: $('babyWeight').value ? Number($('babyWeight').value) : null, trustedPhone: $('trustedPhone').value.trim(), uberClientId: $('uberClientId').value.trim()});
   closeModals();
+  if (lastResult && !$('results').hidden) renderResults(lastResult.origin, lastResult.destination, lastScenario);
   toast('Profil enregistré sur cet appareil.');
 });
 $('clearProfile').addEventListener('click', () => {
