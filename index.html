@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2">
+  <meta name="description" content="Raccourcis de transport et d'urgence pour les déplacements avec bébé en Essonne.">
+  <title>Avec bébé — trajets & secours</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#accueil" aria-label="Accueil Avec bébé">
+        <span class="brand-mark" aria-hidden="true">a</span>
+        <span><strong>avec bébé</strong><small>trajets & secours</small></span>
+      </a>
+      <button class="icon-button" id="settingsOpen" aria-label="Ouvrir les réglages" title="Réglages">⚙</button>
+    </header>
+
+    <section class="intro" id="accueil">
+      <div class="eyebrow"><span class="pulse"></span> VOTRE KIT DE DÉPLACEMENT</div>
+      <h1>Un trajet plus simple.<br><em>Un réflexe prêt.</em></h1>
+      <p class="lead">Les bons contacts et les options de transport, réunis au même endroit.</p>
+      <div class="profile-chip"><span class="baby-icon">✳</span><span id="babyAge">Profil bébé à configurer</span><button id="profileEdit" class="text-button">Modifier</button></div>
+    </section>
+
+    <section class="emergency-card" aria-labelledby="urgentTitle">
+      <div class="section-heading light-heading">
+        <div><span class="eyebrow">SI VOUS ÊTES INQUIÈTE</span><h2 id="urgentTitle">Contacter les secours</h2></div>
+        <span class="round-alert" aria-hidden="true">!</span>
+      </div>
+      <p class="emergency-note">En cas d’urgence médicale, appelez le 15. Le SAMU vous conseille et vous oriente sur la prise en charge et le transport.</p>
+      <a class="call-primary" href="tel:15"><span class="call-icon">↗</span><span><strong>Appeler le 15</strong><small>SAMU · urgence médicale</small></span><span class="call-number">15</span></a>
+      <div class="call-secondary">
+        <a href="tel:112"><span class="phone-dot">↗</span><span><strong>112</strong><small>Urgence européenne</small></span></a>
+        <a href="tel:18"><span class="phone-dot">↗</span><span><strong>18</strong><small>Pompiers · secours</small></span></a>
+      </div>
+      <div class="location-tools">
+        <div class="location-copy"><span class="pin">⌖</span><span><strong>Votre adresse est gardée privée</strong><small id="addressStatus">Importez votre profil pour la copier en un geste.</small></span></div>
+        <button id="copyAddress" class="copy-button" disabled>Copier</button>
+      </div>
+      <p class="call-tip">Donnez l’adresse exacte, l’âge de bébé et ce que vous observez. Ne raccrochez pas avant qu’on vous le dise.</p>
+    </section>
+
+    <section class="transport-section">
+      <div class="section-heading">
+        <div><span class="eyebrow">QUAND UN DÉPLACEMENT EST CONSEILLÉ</span><h2>Partir avec bébé</h2></div>
+        <span class="section-number">01</span>
+      </div>
+      <div class="transport-card taxi-card">
+        <div class="card-symbol taxi-symbol">↗</div>
+        <div class="card-copy"><h3>Taxi avec siège bébé</h3><p>Choisissez <b>G7 Famille</b> et vérifiez que le siège correspond à sa taille.</p><div class="tag-row"><span class="tag green-tag">Île-de-France · 24 h/24</span><span class="tag">Siège demandé</span></div><p class="seat-fit" id="seatHint">G7 indique un siège i-Size pour 40 à 105 cm. Confirmez sa disponibilité avant le départ.</p></div>
+        <a class="arrow-link" href="https://www.g7.fr/commande-taxis" target="_blank" rel="noopener" aria-label="Ouvrir la commande G7">↗</a>
+        <button class="inline-copy" id="copyAddressTaxi" disabled>Copier l’adresse de départ</button>
+      </div>
+      <div class="transport-card transit-card">
+        <div class="card-symbol transit-symbol">⇄</div>
+        <div class="card-copy"><h3>Transports en commun</h3><p>Préparer un itinéraire autour d’Épinay-sur-Orge.</p><div class="tag-row"><span class="tag blue-tag">RER · bus · marche</span></div></div>
+        <a class="arrow-link" href="https://www.google.com/maps/search/?api=1&query=transports+en+commun+Epinay-sur-Orge+91360" target="_blank" rel="noopener" aria-label="Chercher les transports en commun">↗</a>
+      </div>
+      <p class="safety-note"><span>i</span> En cas d’urgence, appelez d’abord le 15 ou le 112. Ne commandez un taxi que si les secours ou un professionnel vous conseillent de vous déplacer par vos propres moyens.</p>
+    </section>
+
+    <section class="hospital-card">
+      <div class="hospital-icon">✚</div>
+      <div><span class="eyebrow">REPÈRE PÉDIATRIQUE</span><h3>Hôpital Paris-Saclay · Orsay</h3><p>Urgences pédiatriques, enfants jusqu’à 15 ans et 3 mois, 24 h/24.</p><a href="https://www.gh-nord-essonne.fr/urgence/" target="_blank" rel="noopener">Consulter les consignes de l’hôpital <span>↗</span></a></div>
+    </section>
+
+    <footer>
+      <p>Un outil pratique, pas un service médical. En cas de doute urgent : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</p>
+      <button id="privacyOpen" class="text-button">Confidentialité</button>
+    </footer>
+  </main>
+
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button class="modal-close" data-close aria-label="Fermer">×</button>
+      <span class="eyebrow">CONFIGURATION PRIVÉE</span><h2 id="settingsTitle">Votre profil famille</h2>
+      <p class="modal-intro">Importez le fichier de configuration privé, ou renseignez les informations sur cet appareil. Rien n’est envoyé au site.</p>
+      <label class="upload-box" for="profileImport"><span class="upload-icon">↑</span><span><b>Importer le profil privé</b><small>Fichier JSON fourni avec l’application</small></span><input id="profileImport" type="file" accept="application/json,.json"></label>
+      <div class="divider"><span>ou configurer cet appareil</span></div>
+      <label class="field-label" for="birthDate">Date de naissance de votre fille</label><input class="field" id="birthDate" type="date">
+      <label class="field-label" for="babyHeight">Taille actuelle (cm), facultatif</label><input class="field" id="babyHeight" type="number" min="40" max="130" inputmode="numeric" placeholder="Ex. 72">
+      <label class="field-label" for="babyWeight">Poids actuel (kg), facultatif</label><input class="field" id="babyWeight" type="number" min="2" max="50" step="0.1" inputmode="decimal" placeholder="Ex. 9,2">
+      <label class="field-label" for="homeAddress">Adresse de départ, privée sur cet appareil</label><input class="field" id="homeAddress" type="text" autocomplete="street-address" placeholder="Adresse, code postal, ville">
+      <p class="privacy-inline">La date et l’adresse restent dans le stockage local de ce navigateur. Elles ne sont jamais intégrées au site publié. Répétez la configuration sur votre téléphone et votre ordinateur.</p>
+      <div class="modal-actions"><button class="danger-link" id="clearProfile">Effacer mes données</button><button class="save-button" id="saveProfile">Enregistrer</button></div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="privacyModal" hidden>
+    <section class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><button class="modal-close" data-close aria-label="Fermer">×</button><span class="eyebrow">VOS DONNÉES</span><h2 id="privacyTitle">Confidentialité</h2><p>Votre adresse, la date de naissance et les mesures de votre fille sont conservées uniquement dans le navigateur de cet appareil. Le fichier privé n’est pas publié avec le site. Les boutons d’appel ouvrent le téléphone ; l’adresse copiée reste dans le presse-papiers tant que vous ne la remplacez pas.</p><p>Le site n’appelle pas les secours automatiquement et ne réserve pas de taxi à votre place.</p><button class="save-button" data-close>Compris</button></section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

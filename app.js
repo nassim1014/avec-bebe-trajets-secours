@@ -1,0 +1,24 @@
+const STORE = 'avec-bebe-profile-v1';
+const $ = (id) => document.getElementById(id);
+let profile = loadProfile();
+let toastTimer;
+
+function loadProfile(){try{return JSON.parse(localStorage.getItem(STORE)||'{}')}catch{return {}}}
+function saveProfileData(next){profile={...profile,...next};localStorage.setItem(STORE,JSON.stringify(profile));renderProfile()}
+function ageLabel(iso){if(!iso)return 'Profil bébé à configurer';const b=new Date(`${iso}T12:00:00`),n=new Date();if(Number.isNaN(+b)||b>n)return 'Vérifiez la date de naissance';let m=(n.getFullYear()-b.getFullYear())*12+n.getMonth()-b.getMonth();if(n.getDate()<b.getDate())m--;if(m<0)return 'Vérifiez la date de naissance';if(m<24)return `${m} mois${m>1?'':' '} · profil bébé`;const years=Math.floor(m/12),months=m%12;return `${years} an${years>1?'s':''}${months?` et ${months} mois`:''} · profil enfant`}
+function renderProfile(){ $('babyAge').textContent=ageLabel(profile.birthDate);const hasAddress=Boolean(profile.homeAddress?.trim());$('addressStatus').textContent=hasAddress?'Adresse prête à copier sans l’afficher.':'Importez votre profil pour la copier en un geste.';$('copyAddress').disabled=!hasAddress;$('copyAddressTaxi').disabled=!hasAddress;const h=Number(profile.heightCm);$('seatHint').textContent=h&&h<40?'Votre fille mesure moins de 40 cm : G7 indique que son siège commence à 40 cm. Prenez un siège adapté et confirmez-le au taxi.':h>105?'Au-delà de 105 cm, demandez à G7 quel siège est adapté.':h>=40?'G7 indique un siège i-Size de 40 à 105 cm. Confirmez sa disponibilité et l’installation dos à la route.':'G7 indique un siège i-Size de 40 à 105 cm. Confirmez sa disponibilité et sa compatibilité avant le départ.';}
+function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2500)}
+function openModal(id){$(id).hidden=false;document.body.style.overflow='hidden'}
+function closeModals(){document.querySelectorAll('.modal-backdrop').forEach(x=>x.hidden=true);document.body.style.overflow=''}
+function fillForm(){ $('birthDate').value=profile.birthDate||'';$('babyHeight').value=profile.heightCm||'';$('babyWeight').value=profile.weightKg||'';$('homeAddress').value=profile.homeAddress||''; }
+async function copyHome(){if(!profile.homeAddress){toast('Configurez votre adresse privée d’abord.');return}try{await navigator.clipboard.writeText(profile.homeAddress);toast('Adresse copiée. Collez-la dans votre appel ou réservation.')}catch{toast('Copie indisponible : vérifiez les réglages du navigateur.')}}
+
+$('settingsOpen').addEventListener('click',()=>{fillForm();openModal('settingsModal')});$('profileEdit').addEventListener('click',()=>{fillForm();openModal('settingsModal')});$('privacyOpen').addEventListener('click',()=>openModal('privacyModal'));
+document.querySelectorAll('[data-close]').forEach(x=>x.addEventListener('click',closeModals));document.querySelectorAll('.modal-backdrop').forEach(x=>x.addEventListener('click',e=>{if(e.target===x)closeModals()}));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModals()});
+$('saveProfile').addEventListener('click',()=>{const birthDate=$('birthDate').value;if(birthDate&&birthDate>new Date().toISOString().slice(0,10)){toast('La date ne peut pas être dans le futur.');return}saveProfileData({birthDate,heightCm:$('babyHeight').value?Number($('babyHeight').value):null,weightKg:$('babyWeight').value?Number($('babyWeight').value):null,homeAddress:$('homeAddress').value.trim()});closeModals();toast('Profil enregistré sur cet appareil.')});
+$('clearProfile').addEventListener('click',()=>{if(confirm('Effacer la date de naissance, les mesures et l’adresse enregistrées dans ce navigateur ?')){localStorage.removeItem(STORE);profile={};fillForm();renderProfile();toast('Données locales effacées.')}});
+$('copyAddress').addEventListener('click',copyHome);$('copyAddressTaxi').addEventListener('click',copyHome);
+$('profileImport').addEventListener('change',async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!data||typeof data!=='object'||Array.isArray(data))throw Error('format');const birthDate=String(data.childBirthDate||data.birthDate||'');if(birthDate&&!/^\d{4}-\d{2}-\d{2}$/.test(birthDate))throw Error('date');saveProfileData({birthDate,homeAddress:String(data.homeAddress||''),heightCm:data.heightCm?Number(data.heightCm):null,weightKg:data.weightKg?Number(data.weightKg):null});fillForm();toast('Profil privé importé sur cet appareil.');}catch{toast('Fichier invalide. Utilisez le fichier profile.private.json fourni.')}finally{e.target.value=''}});
+renderProfile();
+$('birthDate').max=new Date().toISOString().slice(0,10);
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
