@@ -1,6 +1,7 @@
 {
   "childBirthDate": "YYYY-MM-DD",
-  "homeAddress": "Votre adresse, code postal, ville",
   "heightCm": null,
-  "weightKg": null
+  "weightKg": null,
+  "trustedPhone": "",
+  "uberClientId": ""
 }

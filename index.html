@@ -1,100 +1,51 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f7f2">
-  <meta name="description" content="Raccourcis de transport et d'urgence pour les déplacements avec bébé en Essonne.">
-  <title>Avec bébé — trajets & secours</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f2"><meta name="description" content="Comparez les options de déplacement avec bébé et accédez rapidement aux secours.">
+  <title>Avec bébé — trajets & secours</title><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main class="shell">
-    <header class="topbar">
-      <a class="brand" href="#accueil" aria-label="Accueil Avec bébé">
-        <span class="brand-mark" aria-hidden="true">a</span>
-        <span><strong>avec bébé</strong><small>trajets & secours</small></span>
-      </a>
-      <button class="icon-button" id="settingsOpen" aria-label="Ouvrir les réglages" title="Réglages">⚙</button>
-    </header>
-
-    <section class="intro" id="accueil">
-      <div class="eyebrow"><span class="pulse"></span> VOTRE KIT DE DÉPLACEMENT</div>
-      <h1>Un trajet plus simple.<br><em>Un réflexe prêt.</em></h1>
-      <p class="lead">Les bons contacts et les options de transport, réunis au même endroit.</p>
-      <div class="profile-chip"><span class="baby-icon">✳</span><span id="babyAge">Profil bébé à configurer</span><button id="profileEdit" class="text-button">Modifier</button></div>
-    </section>
+    <header class="topbar"><a class="brand" href="#accueil" aria-label="Accueil Avec bébé"><span class="brand-mark" aria-hidden="true">a</span><span><strong>avec bébé</strong><small>trajets & secours</small></span></a><button class="icon-button" id="settingsOpen" aria-label="Ouvrir les réglages" title="Réglages">⚙</button></header>
+    <section class="intro" id="accueil"><div class="eyebrow"><span class="pulse"></span> VOTRE KIT DE DÉPLACEMENT</div><h1>Choisir un trajet<br><em>avec bébé.</em></h1><p class="lead">Comparez les options selon la situation. La position de départ est demandée sur cet appareil, au moment où vous lancez la comparaison.</p><div class="profile-chip"><span class="baby-icon">✳</span><span id="babyAge">Profil bébé à configurer</span><button id="profileEdit" class="text-button">Modifier</button></div></section>
 
     <section class="emergency-card" aria-labelledby="urgentTitle">
-      <div class="section-heading light-heading">
-        <div><span class="eyebrow">SI VOUS ÊTES INQUIÈTE</span><h2 id="urgentTitle">Contacter les secours</h2></div>
-        <span class="round-alert" aria-hidden="true">!</span>
-      </div>
-      <p class="emergency-note">En cas d’urgence médicale, appelez le 15. Le SAMU vous conseille et vous oriente sur la prise en charge et le transport.</p>
+      <div class="section-heading light-heading"><div><span class="eyebrow">SI VOUS ÊTES INQUIÈTE</span><h2 id="urgentTitle">Les secours d’abord</h2></div><span class="round-alert" aria-hidden="true">!</span></div>
+      <p class="emergency-note"><strong>Urgence médicale : appelez le 15.</strong> Le SAMU évalue la situation et indique le moyen de transport adapté. Si vous ne parvenez pas à joindre le 15, appelez le 112. Pour les pompiers et secours, appelez le 18.</p>
       <a class="call-primary" href="tel:15"><span class="call-icon">↗</span><span><strong>Appeler le 15</strong><small>SAMU · urgence médicale</small></span><span class="call-number">15</span></a>
-      <div class="call-secondary">
-        <a href="tel:112"><span class="phone-dot">↗</span><span><strong>112</strong><small>Urgence européenne</small></span></a>
-        <a href="tel:18"><span class="phone-dot">↗</span><span><strong>18</strong><small>Pompiers · secours</small></span></a>
-      </div>
-      <div class="location-tools">
-        <div class="location-copy"><span class="pin">⌖</span><span><strong>Votre adresse est gardée privée</strong><small id="addressStatus">Importez votre profil pour la copier en un geste.</small></span></div>
-        <button id="copyAddress" class="copy-button" disabled>Copier</button>
-      </div>
-      <p class="call-tip">Donnez l’adresse exacte, l’âge de bébé et ce que vous observez. Ne raccrochez pas avant qu’on vous le dise.</p>
+      <div class="call-secondary"><a href="tel:112"><span class="phone-dot">↗</span><span><strong>112</strong><small>Urgence européenne</small></span></a><a href="tel:18"><span class="phone-dot">↗</span><span><strong>18</strong><small>Pompiers · secours</small></span></a></div>
+      <div class="sms-test"><div><strong>Besoin de tester le raccourci SMS ?</strong><small>Prépare « urgence bébé test » pour un proche. L’application n’envoie rien toute seule.</small></div><a class="button button-outline" id="smsTest" href="sms:?body=urgence%20b%C3%A9b%C3%A9%20test">Préparer le SMS</a></div>
+      <p class="call-tip">Donnez votre position actuelle, l’âge de bébé et ce que vous observez. Ne raccrochez pas avant qu’on vous le dise. Le SMS de test n’est pas un message aux secours.</p>
     </section>
 
-    <section class="transport-section">
-      <div class="section-heading">
-        <div><span class="eyebrow">QUAND UN DÉPLACEMENT EST CONSEILLÉ</span><h2>Partir avec bébé</h2></div>
-        <span class="section-number">01</span>
+    <section class="transport-section" aria-labelledby="compareTitle">
+      <div class="section-heading"><div><span class="eyebrow">COMPARER LES SOLUTIONS</span><h2 id="compareTitle">Quelle situation ?</h2></div><span class="section-number">01</span></div>
+      <div class="scenario-grid" role="group" aria-label="Choisir une situation">
+        <button class="scenario-card is-active" data-scenario="outing" aria-pressed="true"><span class="scenario-icon">↗</span><strong>Petite sortie</strong><small>Destination au choix</small></button>
+        <button class="scenario-card" data-scenario="pediatrician" aria-pressed="false"><span class="scenario-icon">＋</span><strong>Pédiatre</strong><small>Paris 13 · adresse provisoire</small></button>
+        <button class="scenario-card urgent-scenario" data-scenario="emergency" aria-pressed="false"><span class="scenario-icon">!</span><strong>Urgences</strong><small>Hôpital pédiatrique</small></button>
       </div>
-      <div class="transport-card taxi-card">
-        <div class="card-symbol taxi-symbol">↗</div>
-        <div class="card-copy"><h3>Taxi avec siège bébé</h3><p>Choisissez <b>G7 Famille</b> et vérifiez que le siège correspond à sa taille.</p><div class="tag-row"><span class="tag green-tag">Île-de-France · 24 h/24</span><span class="tag">Siège demandé</span></div><p class="seat-fit" id="seatHint">G7 indique un siège i-Size pour 40 à 105 cm. Confirmez sa disponibilité avant le départ.</p></div>
-        <a class="arrow-link" href="https://www.g7.fr/commande-taxis" target="_blank" rel="noopener" aria-label="Ouvrir la commande G7">↗</a>
-        <button class="inline-copy" id="copyAddressTaxi" disabled>Copier l’adresse de départ</button>
+      <div class="scenario-panel" id="outingPanel"><label class="field-label" for="outingDestination">Où souhaitez-vous aller ?</label><input class="field" id="outingDestination" type="text" autocomplete="street-address" placeholder="Adresse ou lieu de destination"><p class="micro-note">La destination sera recherchée au moment de la comparaison. L’adresse de départ vient du GPS de cet appareil.</p></div>
+      <div class="scenario-panel" id="pediatricianPanel" hidden><div class="destination-box"><span class="eyebrow">PÉDIATRE · ADRESSE INDICATIVE À CONFIRMER</span><strong>Cabinet de pédiatrie · Paris 13ᵉ</strong><span>11 rue Henri Michaux, 75013 Paris</span><a href="https://www.medecinfrance.com/dr/lucie-tostivint-600174480" target="_blank" rel="noopener">Vérifier le cabinet et prendre rendez-vous <span aria-hidden="true">↗</span></a></div></div>
+      <div class="scenario-panel emergency-panel" id="emergencyPanel" hidden>
+        <div class="destination-box hospital-destination"><span class="eyebrow">URGENCES PÉDIATRIQUES · ORSAY</span><strong>Hôpital Paris-Saclay · urgences pédiatriques</strong><span>1 rue de l’hôpital, 91400 Orsay · accueil pédiatrique jusqu’à 15 ans et 3 mois</span><a href="https://www.gh-nord-essonne.fr/urgence/" target="_blank" rel="noopener">Consulter les consignes officielles de l’hôpital <span aria-hidden="true">↗</span></a><a href="tel:+33169159053">Urgences pédiatriques Orsay : 01 69 15 90 53</a></div>
+        <label class="confirm-transport"><input id="emergencyAdvice" type="checkbox"><span>J’ai appelé le 15 ou le 112 et les secours m’ont conseillé de partir par mes propres moyens.</span></label>
+        <p class="micro-note urgent-note">Si bébé est en danger immédiat, restez en ligne avec les secours et suivez leurs consignes. Cette comparaison ne remplace pas une ambulance ni l’avis du SAMU.</p>
       </div>
-      <div class="transport-card transit-card">
-        <div class="card-symbol transit-symbol">⇄</div>
-        <div class="card-copy"><h3>Transports en commun</h3><p>Préparer un itinéraire autour d’Épinay-sur-Orge.</p><div class="tag-row"><span class="tag blue-tag">RER · bus · marche</span></div></div>
-        <a class="arrow-link" href="https://www.google.com/maps/search/?api=1&query=transports+en+commun+Epinay-sur-Orge+91360" target="_blank" rel="noopener" aria-label="Chercher les transports en commun">↗</a>
-      </div>
-      <p class="safety-note"><span>i</span> En cas d’urgence, appelez d’abord le 15 ou le 112. Ne commandez un taxi que si les secours ou un professionnel vous conseillent de vous déplacer par vos propres moyens.</p>
+      <div class="preferences"><label class="field-label" for="priority">Ma priorité</label><select class="field" id="priority"><option value="price">Le coût le plus bas</option><option value="comfort">Un trajet direct et plus simple avec bébé</option></select><label class="seat-check"><input id="uberSeat" type="checkbox"><span>J’ai mon propre siège auto adapté et correctement installé pour utiliser Uber.</span></label><p class="micro-note">Uber ne garantit pas de siège bébé via ce lien. G7 Famille propose des sièges selon disponibilité : vérifiez la taille, l’orientation et la confirmation du véhicule.</p></div>
+      <button class="compare-button" id="compareButton"><span>⌖</span> Comparer depuis ma position actuelle</button>
+      <p class="location-disclosure">Le GPS n’est pas enregistré. Les coordonnées ne partent vers Google Maps ou Uber qu’après votre clic sur leur bouton.</p>
+      <div class="status-message" id="statusMessage" role="status" aria-live="polite"></div>
+      <section id="results" class="results" aria-live="polite" hidden><div class="results-heading"><div><span class="eyebrow">RÉSULTAT POUR CETTE SITUATION</span><h3 id="resultsTitle">Options de trajet</h3></div><span class="location-badge" id="originBadge"></span></div><div class="recommendation" id="recommendation"></div><div class="option-list" id="optionList"></div><p class="estimate-disclaimer" id="estimateDisclaimer"></p></section>
     </section>
 
-    <section class="hospital-card">
-      <div class="hospital-icon">✚</div>
-      <div><span class="eyebrow">REPÈRE PÉDIATRIQUE</span><h3>Hôpital Paris-Saclay · Orsay</h3><p>Urgences pédiatriques, enfants jusqu’à 15 ans et 3 mois, 24 h/24.</p><a href="https://www.gh-nord-essonne.fr/urgence/" target="_blank" rel="noopener">Consulter les consignes de l’hôpital <span>↗</span></a></div>
-    </section>
-
-    <footer>
-      <p>Un outil pratique, pas un service médical. En cas de doute urgent : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</p>
-      <button id="privacyOpen" class="text-button">Confidentialité</button>
-    </footer>
+    <section class="source-panel"><div class="source-icon">i</div><div><strong>Repères de prix</strong><p>Ticket adulte francilien : métro/RER 2,55 € ou bus/tram 2,05 € en 2026 ; enfant de moins de 4 ans gratuit. Les prix de taxi affichés sont une fourchette indicative, calculée avec les tarifs réglementés en Essonne et une distance routière estimée.</p><div class="source-links"><a href="https://www.iledefrance-mobilites.fr/tarifs-titre-de-transport-en-commun-2026" target="_blank" rel="noopener">Tarifs IDFM 2026 ↗</a><a href="https://www.iledefrance-mobilites.fr/gratuite-pour-les-enfants-de-moins-de-4-ans" target="_blank" rel="noopener">Gratuité avant 4 ans ↗</a><a href="https://www.essonne.gouv.fr/index.php/Media/Fichiers/DEMARCHES/Circulation-et-vehicules/Taxis/Tarifs-2026" target="_blank" rel="noopener">Tarifs taxi Essonne ↗</a></div></div></section>
+    <footer><p>Un outil pratique, pas un service médical. En cas d’urgence : <a href="tel:15">15</a> ou <a href="tel:112">112</a>.</p><button id="privacyOpen" class="text-button">Confidentialité</button></footer>
   </main>
 
-  <div class="modal-backdrop" id="settingsModal" hidden>
-    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
-      <button class="modal-close" data-close aria-label="Fermer">×</button>
-      <span class="eyebrow">CONFIGURATION PRIVÉE</span><h2 id="settingsTitle">Votre profil famille</h2>
-      <p class="modal-intro">Importez le fichier de configuration privé, ou renseignez les informations sur cet appareil. Rien n’est envoyé au site.</p>
-      <label class="upload-box" for="profileImport"><span class="upload-icon">↑</span><span><b>Importer le profil privé</b><small>Fichier JSON fourni avec l’application</small></span><input id="profileImport" type="file" accept="application/json,.json"></label>
-      <div class="divider"><span>ou configurer cet appareil</span></div>
-      <label class="field-label" for="birthDate">Date de naissance de votre fille</label><input class="field" id="birthDate" type="date">
-      <label class="field-label" for="babyHeight">Taille actuelle (cm), facultatif</label><input class="field" id="babyHeight" type="number" min="40" max="130" inputmode="numeric" placeholder="Ex. 72">
-      <label class="field-label" for="babyWeight">Poids actuel (kg), facultatif</label><input class="field" id="babyWeight" type="number" min="2" max="50" step="0.1" inputmode="decimal" placeholder="Ex. 9,2">
-      <label class="field-label" for="homeAddress">Adresse de départ, privée sur cet appareil</label><input class="field" id="homeAddress" type="text" autocomplete="street-address" placeholder="Adresse, code postal, ville">
-      <p class="privacy-inline">La date et l’adresse restent dans le stockage local de ce navigateur. Elles ne sont jamais intégrées au site publié. Répétez la configuration sur votre téléphone et votre ordinateur.</p>
-      <div class="modal-actions"><button class="danger-link" id="clearProfile">Effacer mes données</button><button class="save-button" id="saveProfile">Enregistrer</button></div>
-    </section>
-  </div>
+  <div class="modal-backdrop" id="settingsModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><button class="modal-close" data-close aria-label="Fermer">×</button><span class="eyebrow">CONFIGURATION LOCALE</span><h2 id="settingsTitle">Votre profil famille</h2><p class="modal-intro">Ces informations sont enregistrées dans ce navigateur seulement. Le profil privé importé peut contenir votre adresse : elle sera ignorée et ne sera pas enregistrée par cette version.</p><label class="upload-box" for="profileImport"><span class="upload-icon">↑</span><span><b>Importer le profil privé</b><small>La date de naissance et les mesures seront reprises, pas l’adresse.</small></span><input id="profileImport" type="file" accept="application/json,.json"></label><div class="divider"><span>ou configurer cet appareil</span></div><label class="field-label" for="birthDate">Date de naissance de votre fille</label><input class="field" id="birthDate" type="date"><label class="field-label" for="babyHeight">Taille actuelle (cm), facultatif</label><input class="field" id="babyHeight" type="number" min="40" max="130" inputmode="numeric" placeholder="Ex. 72"><label class="field-label" for="babyWeight">Poids actuel (kg), facultatif</label><input class="field" id="babyWeight" type="number" min="2" max="50" step="0.1" inputmode="decimal" placeholder="Ex. 9,2"><label class="field-label" for="trustedPhone">Téléphone du proche à contacter, facultatif</label><input class="field" id="trustedPhone" type="tel" autocomplete="tel" placeholder="+33 6 …"><label class="field-label" for="uberClientId">Client ID Uber, facultatif pour préremplir Uber</label><input class="field" id="uberClientId" type="text" autocomplete="off" placeholder="À créer sur developer.uber.com"><p class="micro-note">L’identifiant Uber permet de préparer le lien de course ; il ne donne pas accès à vos trajets ni aux prix.</p><p class="privacy-inline">Les données du profil restent dans le stockage local de ce navigateur. Configurez chaque appareil séparément. Le SMS de test ouvrira votre application Messages, puis vous devrez relire et appuyer vous-même sur Envoyer.</p><div class="modal-actions"><button class="danger-link" id="clearProfile">Effacer mes données</button><button class="save-button" id="saveProfile">Enregistrer</button></div></section></div>
 
-  <div class="modal-backdrop" id="privacyModal" hidden>
-    <section class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><button class="modal-close" data-close aria-label="Fermer">×</button><span class="eyebrow">VOS DONNÉES</span><h2 id="privacyTitle">Confidentialité</h2><p>Votre adresse, la date de naissance et les mesures de votre fille sont conservées uniquement dans le navigateur de cet appareil. Le fichier privé n’est pas publié avec le site. Les boutons d’appel ouvrent le téléphone ; l’adresse copiée reste dans le presse-papiers tant que vous ne la remplacez pas.</p><p>Le site n’appelle pas les secours automatiquement et ne réserve pas de taxi à votre place.</p><button class="save-button" data-close>Compris</button></section>
-  </div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="app.js" defer></script>
-</body>
-</html>
+  <div class="modal-backdrop" id="privacyModal" hidden><section class="modal small-modal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle"><button class="modal-close" data-close aria-label="Fermer">×</button><span class="eyebrow">VOS DONNÉES</span><h2 id="privacyTitle">Confidentialité</h2><p>Votre adresse de domicile n’est ni affichée ni utilisée par le comparateur. La position GPS est demandée après votre clic, utilisée en mémoire pour calculer et préparer les liens, puis perdue à la fermeture de la page. Elle n’est transmise à un fournisseur que si vous ouvrez son lien. La destination libre est envoyée à OpenStreetMap pour la retrouver.</p><p>La date de naissance, les mesures, le téléphone facultatif et le Client ID Uber restent sur cet appareil. L’application ne géolocalise pas en arrière-plan, ne contacte pas les secours, n’envoie pas de SMS et ne réserve pas de trajet automatiquement.</p><button class="save-button" data-close>Compris</button></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div><script src="app.js" defer></script>
+</body></html>
